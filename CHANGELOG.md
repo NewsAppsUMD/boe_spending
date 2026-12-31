@@ -17,7 +17,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ### Added
 - A weekly check that opens an issue when the state updates its data.
-- A static search site to replace the Heroku one.
+- A static search site, in plain HTML, CSS and JavaScript, to replace the Heroku one.
 - 138 more payees marked as non-vendors: governments, tax agencies, school systems,
   unions and credit unions.
 

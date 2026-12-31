@@ -31,15 +31,20 @@ older copy of the state's CSV, use `uv run boe report --old FILE`. Run the tests
 
 ## Website and automatic updates
 
-`site/` is a search page that runs [Datasette Lite](https://github.com/simonw/datasette-lite) in the
-visitor's browser, so it needs no server. To see it locally (requires Node.js):
+`site/` is a search page in plain HTML, CSS and JavaScript, with nothing to install or compile.
+`boe site` packs the cleaned data into one file, `payments.json`, that the page loads and searches in
+the visitor's browser. To see it locally:
 
 ```bash
-npm ci --prefix site --ignore-scripts
 uv run boe build
 uv run boe site
 python3 -m http.server --directory build/site
 ```
+
+`site/data.js` does the filtering, totals and sorting; `site/app.js` handles the page. With Node.js
+installed, test the first with `node --test tests/data.test.mjs`.
+
+For questions the page can't answer, download the SQLite database from the site and query it with SQL.
 
 GitHub Actions runs three workflows:
 
