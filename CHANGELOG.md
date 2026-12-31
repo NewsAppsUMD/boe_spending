@@ -4,6 +4,26 @@ All notable changes to the Maryland BOE Spending Database project will be docume
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## 2026-12-31
+
+### Changed
+- Replaced the R notebook, OpenRefine round trip and Heroku script with a Python
+  pipeline (`uv run boe all`) that reads the state's dataset directly. It now
+  covers FY2010-2025.
+- Every state row is kept. Repeats and payments under $25,000 are flagged, not
+  dropped or merged.
+- The payee names and non-vendor list made by hand in 2023 were recovered from
+  git history into `data/reference/`.
+
+### Fixed
+- Payee names damaged by the old code, which removed the letter after "INC"
+  (LINCOLN had become LINCLN, INCORPORATED had become INCRPORATED).
+- World Book and McGraw-Hill payments that the old code counted twice.
+
+### Removed
+- Hand-collected county files. The state's dataset now includes that data. The
+  files are in the `archive-2023` tag and in history before commit `7e468d9`.
+
 ## [Unreleased]
 
 ### Added - 2024-11-13

@@ -1,0 +1,20 @@
+[project]
+name = "boe-spending"
+version = "1.0.0"
+description = "Pipeline for Maryland county school board spending disclosures"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = ["rapidfuzz>=3.9", "sqlite-utils>=3.37"]
+
+[project.scripts]
+boe = "boe_spending.cli:main"
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
