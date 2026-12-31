@@ -29,6 +29,27 @@ older copy of the state's CSV, use `uv run boe report --old FILE`. Run the tests
 
 [DATA_UPDATE.md](DATA_UPDATE.md) covers updates and reviewing payee names.
 
+## Website and automatic updates
+
+`site/` is a search page that runs [Datasette Lite](https://github.com/simonw/datasette-lite) in the
+visitor's browser, so it needs no server. To see it locally (requires Node.js):
+
+```bash
+npm ci --prefix site --ignore-scripts
+uv run boe build
+uv run boe site
+python3 -m http.server --directory build/site
+```
+
+GitHub Actions runs three workflows:
+
+- **Check for new state data** runs every Monday. If the state has updated the data, it opens a pull
+  request with the change report. Nothing is published until someone merges it. This needs
+  Settings → Actions → General → "Allow GitHub Actions to create and approve pull requests".
+- **Test** checks every pull request except the automatic ones, which run the same tests before opening.
+- **Publish website** rebuilds the site when `main` changes. This needs Settings → Pages → Source set
+  to "GitHub Actions".
+
 ## Before you use the numbers
 
 - **Totals are not vendor spending.** Payees include tax agencies, pension systems, insurers and

@@ -56,3 +56,6 @@ build/
 *.bak
 *.backup
 ~$*
+
+# Website dependencies
+node_modules/

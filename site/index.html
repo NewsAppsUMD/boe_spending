@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contracted Out | Maryland school district payments</title>
+  <meta name="description" content="Search payments of $25,000 or more by Maryland's public school systems.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&family=Source+Serif+4&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="masthead">
+  <a href="https://cnsmaryland.org/"><img src="https://cnsmaryland.org/wp-content/uploads/2016/08/site-header-logo.png" alt="Capital News Service" width="250"></a>
+</header>
+
+<main>
+  <h1><a href="https://contracted-out.netlify.app/">Contracted out:</a> Search Maryland school district payments</h1>
+  <p>Maryland's 24 public school systems must report everyone they pay $25,000 or more in a fiscal
+  year. Search {{ROWS}} payments from fiscal {{FIRST_YEAR}} through {{LAST_YEAR}}. The state last
+  updated this data on {{UPDATED}}.</p>
+
+  <form id="search">
+    <label class="wide">Payee
+      <input type="search" name="payee" placeholder="For example, CDW Government">
+    </label>
+    <label>School system
+      <select name="district"><option value="">All</option>
+{{DISTRICT_OPTIONS}}
+      </select>
+    </label>
+    <label>Fiscal year
+      <select name="year"><option value="">All</option>
+{{YEAR_OPTIONS}}
+      </select>
+    </label>
+    <label class="check"><input type="checkbox" name="everyone"> Include governments, unions and other non-vendors</label>
+    <button type="submit">Search</button>
+  </form>
+
+  <p>Or start with a question:</p>
+  <ul id="examples">
+    <li><button type="button" data-query="top">Which vendors were paid the most in fiscal {{LAST_YEAR}}?</button></li>
+    <li><button type="button" data-query="districts">How much did each school system report by year?</button></li>
+    <li><button type="button" data-query="shared">Which vendors work with the most school systems?</button></li>
+  </ul>
+
+  <p class="note" id="load-note">Your first search downloads the database ({{DB_SIZE}}) and the software to
+  search it, so it can take a minute. Later searches are fast.</p>
+  <section id="results" aria-label="Results" hidden></section>
+
+  <h2>Before you use the numbers</h2>
+  <ul>
+    <li><strong>Totals are not vendor spending.</strong> Payees include insurers, pension systems, tax
+    agencies and payroll transfers. We hide payees identified as non-vendors in 2023, but newer ones
+    haven't all been checked.</li>
+    <li><strong>Years start at different points.</strong> All systems were required to report starting
+    with fiscal 2019. A few reported earlier years, and some years are missing.</li>
+    <li><strong>One payee can appear under several names.</strong> We have standardized many names, but
+    not all, especially from fiscal 2023 on.</li>
+    <li><strong>The state corrects old years.</strong> Check with the school system before publishing a
+    figure.</li>
+  </ul>
+
+  <h2>Download the data</h2>
+  <ul>
+    <li><a href="boe_spending.csv" download>Spreadsheet (CSV, {{CSV_SIZE}})</a></li>
+    <li><a href="boe_spending.db" download>SQLite database ({{DB_SIZE}})</a></li>
+    <li><a href="https://opendata.maryland.gov/d/t6vk-rvwe">Original data from the state</a></li>
+    <li><a href="https://github.com/NewsAppsUMD/boe_spending">Code, column definitions and method</a></li>
+  </ul>
+</main>
+
+<footer>Capital News Service, Philip Merrill College of Journalism, University of Maryland</footer>
+<script type="module" src="search.js" data-last-year="{{LAST_YEAR}}"></script>
+</body>
+</html>

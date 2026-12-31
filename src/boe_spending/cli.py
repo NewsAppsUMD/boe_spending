@@ -5,7 +5,7 @@ import json
 import sys
 from pathlib import Path
 
-from . import build, clean, fetch, names, report, validate
+from . import build, clean, fetch, names, report, site, validate
 from .common import Paths, read_csv
 
 
@@ -31,6 +31,7 @@ def main(argv=None):
         ("validate", "check the snapshot"),
         ("report", "describe changes since an older snapshot"),
         ("build", "build the SQLite database"),
+        ("site", "assemble the website in build/site"),
         ("names", "list unreviewed payee names, or apply a reviewed list"),
     ]:
         sub = steps.add_parser(step, help=text)
@@ -75,5 +76,14 @@ def main(argv=None):
             if everything or args.step == "build":
                 build.run(paths, metadata)
                 print(f"Database: {paths.database}")
-    except (clean.CleanError, fetch.FetchError, validate.ValidationError, ValueError, OSError) as e:
+        if args.step == "site":
+            print(f"Website: {site.run(paths)}")
+    except (
+        clean.CleanError,
+        fetch.FetchError,
+        site.SiteError,
+        validate.ValidationError,
+        ValueError,
+        OSError,
+    ) as e:
         sys.exit(f"boe: {e}")

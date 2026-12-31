@@ -15,6 +15,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - The payee names and non-vendor list made by hand in 2023 were recovered from
   git history into `data/reference/`.
 
+### Added
+- A weekly check that opens a pull request when the state updates its data.
+- A static search site to replace the Heroku one.
+
 ### Fixed
 - Payee names damaged by the old code, which removed the letter after "INC"
   (LINCOLN had become LINCLN, INCORPORATED had become INCRPORATED).

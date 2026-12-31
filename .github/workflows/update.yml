@@ -1,0 +1,57 @@
+name: Check for new state data
+
+on:
+  schedule:
+    - cron: "23 13 * * 1" # Mondays
+  workflow_dispatch:
+
+permissions:
+  actions: write
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: update
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Keep the schedule on
+        # GitHub turns off schedules in public repositories after 60 quiet days.
+        run: gh api -X PUT "repos/$GITHUB_REPOSITORY/actions/workflows/update.yml/enable"
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - run: uv sync --locked
+      - run: uv run boe all
+      - run: uv run pytest
+      - name: Open a pull request if the state updated its data
+        run: |
+          if git diff --quiet -- data/raw; then
+            echo "The state has no update."
+            exit 0
+          fi
+          updated=$(jq -r .rows_updated_at data/raw/metadata.json)
+          branch="data-update-$(echo "$updated" | tr -cd '0-9TZ')"
+          # One branch per state update, so a rerun never overwrites a reviewer's edits.
+          if [ -n "$(gh pr list --state all --head "$branch" --json number --jq '.[].number')" ]; then
+            echo "This update already has a pull request."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$branch"
+          git add data
+          git commit -m "Update state data from ${updated%%T*}"
+          git push --force origin "$branch"
+          {
+            echo "The state updated its data. See DATA_UPDATE.md for what to check before merging."
+            echo
+            head -c 60000 build/report.md
+          } > "$RUNNER_TEMP/body.md"
+          gh pr create --base main --head "$branch" \
+            --title "State data update, ${updated%%T*}" --body-file "$RUNNER_TEMP/body.md"
