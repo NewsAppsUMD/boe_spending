@@ -54,7 +54,8 @@ GitHub Actions runs three workflows:
 
 - **Totals are not vendor spending.** Payees include tax agencies, pension systems, insurers and
   payroll transfers. `non_vendor = 1` marks governments, unions, credit unions and similar payees
-  identified by hand in 2023. Newer payees haven't been checked, so some are missing.
+  listed in `data/reference/non_vendors.csv`. Not every payee has been checked, so some are missing.
+  Payroll processors, retirement plans, banks and public utilities are not marked.
 - **Years start at different points.** Howard and Montgomery go back to FY2010, Baltimore County
   and Prince George's to FY2012. All districts were required to report starting with FY2019.
 - **The state revises old years.** Baltimore County's FY2023 total fell from $1.84 billion to
