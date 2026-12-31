@@ -20,11 +20,11 @@
   year. Search {{ROWS}} payments from fiscal {{FIRST_YEAR}} through {{LAST_YEAR}}. The state last
   updated this data on {{UPDATED}}.</p>
 
-  <form id="search">
+  <form id="search" role="search">
     <label class="wide">Payee
-      <input type="search" name="payee" placeholder="For example, CDW Government">
+      <input type="search" name="q" placeholder="For example, CDW Government" autocomplete="off">
     </label>
-    <label>School system
+    <label class="wide">School system
       <select name="district"><option value="">All</option>
 {{DISTRICT_OPTIONS}}
       </select>
@@ -34,20 +34,35 @@
 {{YEAR_OPTIONS}}
       </select>
     </label>
-    <label class="check"><input type="checkbox" name="everyone"> Include governments, unions and other non-vendors</label>
+    <label>Show
+      <select name="view">
+        <option value="payments">Each payment</option>
+        <option value="payees">Totals by payee</option>
+        <option value="districts">Totals by school system</option>
+      </select>
+    </label>
+    <label class="check"><input type="checkbox" name="all" value="1"> Include governments, unions and other non-vendors</label>
     <button type="submit">Search</button>
   </form>
 
   <p>Or start with a question:</p>
-  <ul id="examples">
-    <li><button type="button" data-query="top">Which vendors were paid the most in fiscal {{LAST_YEAR}}?</button></li>
-    <li><button type="button" data-query="districts">How much did each school system report by year?</button></li>
-    <li><button type="button" data-query="shared">Which vendors work with the most school systems?</button></li>
+  <ul>
+    <li><a class="view" href="?view=payees&amp;year={{LAST_YEAR}}">Which vendors were paid the most in fiscal {{LAST_YEAR}}?</a></li>
+    <li><a class="view" href="?view=districts&amp;all=1">How much did each school system report by year?</a></li>
+    <li><a class="view" href="?view=payees&amp;sort=-systems">Which vendors work with the most school systems?</a></li>
   </ul>
 
-  <p class="note" id="load-note">Your first search downloads the database ({{DB_SIZE}}) and the software to
-  search it, so it can take a minute. Later searches are fast.</p>
-  <section id="results" aria-label="Results" hidden></section>
+  <section id="results" aria-labelledby="results-title">
+    <h2 id="results-title">Results</h2>
+    <p id="only" hidden></p>
+    <div class="summary">
+      <p id="status" role="status">Loading payments…</p>
+      <button type="button" id="download" hidden>Download these results (CSV)</button>
+    </div>
+    <div class="scroll" tabindex="0" role="region" aria-labelledby="results-title"><table id="table"></table></div>
+    <button type="button" id="more" hidden>Show more</button>
+    <noscript><p>Searching needs JavaScript. You can still download all the data below.</p></noscript>
+  </section>
 
   <h2>Before you use the numbers</h2>
   <ul>
@@ -72,6 +87,6 @@
 </main>
 
 <footer>Capital News Service, Philip Merrill College of Journalism, University of Maryland</footer>
-<script type="module" src="search.js" data-last-year="{{LAST_YEAR}}"></script>
+<script type="module" src="app.js" data-source="payments.json?v={{DATA_VERSION}}"></script>
 </body>
 </html>

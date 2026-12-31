@@ -1,7 +1,0 @@
-{
-  "name": "boe-spending-site",
-  "private": true,
-  "dependencies": {
-    "datasette-lite": "0.1.0-alpha.3"
-  }
-}
