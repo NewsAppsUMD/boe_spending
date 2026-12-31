@@ -45,23 +45,8 @@ coverage.xml
 ehthumbs.db
 Thumbs.db
 
-# Data files (large CSVs and databases)
-data/raw/*.csv
-data/raw/*.xlsx
-data/raw/*.xlsm
-data/intermediate/*.csv
-data/processed/*.csv
-databases/*.db
-
-# Keep example files and documentation
-!data/raw/.gitkeep
-!data/intermediate/.gitkeep
-!data/processed/.gitkeep
-!data/reference/.gitkeep
-!databases/.gitkeep
-
-# Keep reference files (they're small)
-!data/reference/*.csv
+# Pipeline output that is rebuilt on demand
+build/
 
 # Heroku
 .env
