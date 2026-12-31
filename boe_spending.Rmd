@@ -1,7 +1,6 @@
 ```{r}
 library(tidyverse)
 library(janitor)
-library(slugify)
 ```
 
 ```{r}
@@ -71,7 +70,7 @@ montgomery_replacement <- read_csv("montgomery_2019.csv") %>% clean_names() %>% 
 
 boe_spending <- boe_spending %>% anti_join(montgomery_original)
 
-boe_spending <- bind_rows(boe_spending, montgomery_replacement) %>% mutate(agency_name = str_to_upper(agency_name), payee_name_clean = str_to_upper(payee_name), payee_zip5 = str_sub(payee_zip, 1, 5))
+boe_spending <- boe_spending %>% mutate(agency_name = str_to_upper(agency_name), payee_name_clean = str_to_upper(payee_name), payee_zip5 = str_sub(payee_zip, 1, 5))
 ```
 
 
