@@ -8,7 +8,7 @@ on:
 permissions:
   actions: write
   contents: write
-  pull-requests: write
+  issues: write
 
 concurrency:
   group: update
@@ -29,7 +29,9 @@ jobs:
       - run: uv sync --locked
       - run: uv run boe all
       - run: uv run pytest
-      - name: Open a pull request if the state updated its data
+      - name: Open an issue if the state updated its data
+        # The organization doesn't let Actions open pull requests, so a person does that
+        # from the link in the issue.
         run: |
           if git diff --quiet -- data/raw; then
             echo "The state has no update."
@@ -37,21 +39,28 @@ jobs:
           fi
           updated=$(jq -r .rows_updated_at data/raw/metadata.json)
           branch="data-update-$(echo "$updated" | tr -cd '0-9TZ')"
-          # One branch per state update, so a rerun never overwrites a reviewer's edits.
-          if [ -n "$(gh pr list --state all --head "$branch" --json number --jq '.[].number')" ]; then
-            echo "This update already has a pull request."
+          title="State data update, $updated"
+          existing=$(gh issue list --state all --limit 1000 --json title --jq '.[].title')
+          if grep -Fxq "$title" <<< "$existing"; then
+            echo "This update already has an issue."
             exit 0
           fi
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git switch -c "$branch"
-          git add data
-          git commit -m "Update state data from ${updated%%T*}"
-          git push --force origin "$branch"
+          # Never push to a branch that exists: someone may have added edits to it.
+          if [ -z "$(git ls-remote --heads origin "$branch")" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git switch -c "$branch"
+            git add data
+            git commit -m "Update state data from ${updated%%T*}"
+            git push origin "$branch"
+          fi
           {
-            echo "The state updated its data. See DATA_UPDATE.md for what to check before merging."
+            echo "The state updated its data. The new version is on the branch \`$branch\`."
+            echo
+            echo "1. [Open a pull request]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/compare/main...$branch?expand=1)."
+            echo "2. Check the report below, following DATA_UPDATE.md."
+            echo "3. Merge the pull request to update the website, then close this issue."
             echo
             head -c 60000 build/report.md
           } > "$RUNNER_TEMP/body.md"
-          gh pr create --base main --head "$branch" \
-            --title "State data update, ${updated%%T*}" --body-file "$RUNNER_TEMP/body.md"
+          gh issue create --title "$title" --body-file "$RUNNER_TEMP/body.md"

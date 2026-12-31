@@ -3,8 +3,12 @@
 The state updates the dataset about once a year, usually after counties report the fiscal year
 that ended June 30. It also corrects earlier years.
 
-1. Run `uv run boe all`.
-2. Read `build/report.md`. Look first at rows marked **revised** or **removed**, then at the
+A weekly check opens an issue when there is an update. Open the pull request from the link in that
+issue, check out its branch, and work through these steps there. To update without waiting for the
+check, start from a new branch.
+
+1. Run `uv run boe all`. If the branch came from the weekly check, it already has the state's new data.
+2. Read the report in the issue, or `build/report.md` if you started the update yourself. Look first at rows marked **revised** or **removed**, then at the
    warnings. Check anything surprising with the district or the state Department of Budget and
    Management, which maintains the dataset.
 3. Record explanations in `data/reference/known_issues.csv`. The `check` column is
@@ -15,7 +19,7 @@ that ended June 30. It also corrects earlier years.
    caroline-county,2021,big_change,Explanation and who confirmed it
    ```
 4. Review payee names, below.
-5. Run `uv run boe all` again and commit `data/`.
+5. Run `uv run boe all` again, commit `data/`, and merge the pull request.
 
 ## Reviewing payee names
 

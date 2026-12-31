@@ -43,10 +43,10 @@ python3 -m http.server --directory build/site
 
 GitHub Actions runs three workflows:
 
-- **Check for new state data** runs every Monday. If the state has updated the data, it opens a pull
-  request with the change report. Nothing is published until someone merges it. This needs
-  Settings → Actions → General → "Allow GitHub Actions to create and approve pull requests".
-- **Test** checks every pull request except the automatic ones, which run the same tests before opening.
+- **Check for new state data** runs every Monday. If the state has updated the data, it pushes the new
+  version to a branch and opens an issue with the change report and a link for opening a pull request.
+  Nothing is published until someone merges it.
+- **Test** checks every pull request.
 - **Publish website** rebuilds the site when `main` changes. This needs Settings → Pages → Source set
   to "GitHub Actions".
 
