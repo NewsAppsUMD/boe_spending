@@ -16,7 +16,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   git history into `data/reference/`.
 
 ### Added
-- A weekly check that opens a pull request when the state updates its data.
+- A weekly check that opens an issue when the state updates its data.
 - A static search site to replace the Heroku one.
 
 ### Fixed
